@@ -236,10 +236,17 @@ async function startServer(): Promise<void> {
 
   const isProd = process.env.NODE_ENV === 'production';
   const distDir = path.join(__dirname, 'dist');
+  const httpServer = http.createServer(app);
 
   if (!isProd) {
+    const disableHmr = process.env.DISABLE_HMR === 'true';
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: { server: httpServer },
+        hmr: disableHmr ? false : { server: httpServer },
+        watch: disableHmr ? null : undefined,
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -250,7 +257,7 @@ async function startServer(): Promise<void> {
     });
   }
 
-  app.listen(APP_PORT, '0.0.0.0', () => {
+  httpServer.listen(APP_PORT, '0.0.0.0', () => {
     console.log(`[server] Predictive Maintenance Copilot listening on http://0.0.0.0:${APP_PORT}`);
   });
 }
