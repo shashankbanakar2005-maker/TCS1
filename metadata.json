@@ -1,0 +1,6 @@
+{
+  "name": "Predictive Maintenance Copilot",
+  "description": "Industrial predictive maintenance platform for machine sensor monitoring, anomaly diagnostics, baseline failure risk assessment, root cause analysis, and maintenance planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

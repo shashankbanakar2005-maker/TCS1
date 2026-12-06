@@ -1,0 +1,200 @@
+{
+  "modelVersion": "ai4i-rf-iso-v1.0",
+  "trainedAt": "2026-12-06 10:55:52 UTC",
+  "randomState": 42,
+  "dataset": {
+    "datasetName": "AI4I 2020 Predictive Maintenance Dataset (UCI ML Repository)",
+    "datasetFile": "ai4i2020.csv",
+    "rawRows": 10000,
+    "cleanedRows": 10000,
+    "missingValuesDetected": 0,
+    "missingValueStrategy": "Median imputation fit strictly on training split (SimpleImputer)",
+    "duplicatesRemoved": 0,
+    "selectedFeatures": [
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]"
+    ],
+    "excludedLeakageColumns": [
+      "UDI",
+      "Product ID",
+      "Type",
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ],
+    "trainSamples": 8000,
+    "testSamples": 2000,
+    "testSplitRatio": 0.2,
+    "classDistribution": {
+      "totalNoFailure": 9661,
+      "totalFailure": 339,
+      "failureRatePercent": 3.39,
+      "trainFailures": 271,
+      "testFailures": 68,
+      "imbalanceHandling": "class_weight='balanced_subsample' + stratified train/test split"
+    }
+  },
+  "failureModel": {
+    "algorithm": "RandomForestClassifier (scikit-learn)",
+    "hyperparameters": {
+      "n_estimators": 300,
+      "max_depth": 16,
+      "min_samples_split": 4,
+      "min_samples_leaf": 2,
+      "class_weight": "balanced_subsample",
+      "random_state": 42
+    },
+    "metrics": {
+      "accuracy": 0.9845,
+      "precision": 0.8491,
+      "recall": 0.6618,
+      "f1Score": 0.7438,
+      "rocAuc": 0.9672,
+      "confusionMatrix": {
+        "labels": [
+          "No Failure (0)",
+          "Failure (1)"
+        ],
+        "matrix": [
+          [
+            1924,
+            8
+          ],
+          [
+            23,
+            45
+          ]
+        ],
+        "trueNegatives": 1924,
+        "falsePositives": 8,
+        "falseNegatives": 23,
+        "truePositives": 45
+      }
+    },
+    "categoryClassifierAccuracy": 0.9835,
+    "featureImportances": [
+      {
+        "feature": "Torque [Nm]",
+        "key": "torqueNm",
+        "importance": 0.3293,
+        "importancePercent": 32.93
+      },
+      {
+        "feature": "Rotational speed [rpm]",
+        "key": "rotationalSpeedRpm",
+        "importance": 0.307,
+        "importancePercent": 30.7
+      },
+      {
+        "feature": "Tool wear [min]",
+        "key": "toolWearMin",
+        "importance": 0.2175,
+        "importancePercent": 21.75
+      },
+      {
+        "feature": "Air temperature [K]",
+        "key": "airTemperatureK",
+        "importance": 0.0899,
+        "importancePercent": 8.99
+      },
+      {
+        "feature": "Process temperature [K]",
+        "key": "processTemperatureK",
+        "importance": 0.0563,
+        "importancePercent": 5.63
+      }
+    ],
+    "riskThresholds": {
+      "low": "< 25% failure probability",
+      "medium": "25% to < 60% failure probability",
+      "high": ">= 60% failure probability"
+    }
+  },
+  "anomalyModel": {
+    "algorithm": "IsolationForest (scikit-learn)",
+    "hyperparameters": {
+      "n_estimators": 200,
+      "contamination": 0.0508,
+      "random_state": 42
+    },
+    "metrics": {
+      "contamination": 0.0508,
+      "testAnomaliesFlagged": 103,
+      "testAnomalyRatePercent": 5.15,
+      "failuresCapturedByAnomalyDetector": 10,
+      "totalTestFailures": 68,
+      "failureAnomalyOverlapPercent": 14.71,
+      "meanDecisionScore": 0.1011
+    }
+  },
+  "trainingFeatureStats": {
+    "Air temperature [K]": {
+      "mean": 300.0054,
+      "std": 1.9967,
+      "min": 295.3,
+      "p05": 297.1,
+      "median": 300.1,
+      "p95": 303.5,
+      "max": 304.5
+    },
+    "Process temperature [K]": {
+      "mean": 310.0061,
+      "std": 1.4793,
+      "min": 305.7,
+      "p05": 307.8,
+      "median": 310.1,
+      "p95": 312.5,
+      "max": 313.8
+    },
+    "Rotational speed [rpm]": {
+      "mean": 1539.3569,
+      "std": 180.9716,
+      "min": 1168.0,
+      "p05": 1332.0,
+      "median": 1503.0,
+      "p95": 1869.0,
+      "max": 2886.0
+    },
+    "Torque [Nm]": {
+      "mean": 40.0034,
+      "std": 10.0189,
+      "min": 3.8,
+      "p05": 23.5,
+      "median": 40.1,
+      "p95": 56.3,
+      "max": 76.6
+    },
+    "Tool wear [min]": {
+      "mean": 107.685,
+      "std": 63.608,
+      "min": 0.0,
+      "p05": 10.0,
+      "median": 107.0,
+      "p95": 206.0,
+      "max": 253.0
+    },
+    "Temperature delta [K]": {
+      "mean": 10.0006,
+      "std": 0.9998,
+      "p05": 8.4,
+      "p95": 11.4
+    },
+    "Mechanical power [W]": {
+      "mean": 6282.6179,
+      "std": 1072.3515,
+      "p05": 4529.0472,
+      "p95": 8044.5957
+    },
+    "Overstrain index [min*Nm]": {
+      "mean": 4302.6842,
+      "std": 2820.001,
+      "p05": 362.0,
+      "p95": 9293.08
+    }
+  }
+}
